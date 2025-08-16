@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+       #score {
+    height:60vh;
+    width: 500px;
+    margin:120px 0px 0px 480px ;
+    background-color: blanchedalmond;
+    padding: 50px;
+    text-align: center;
+    border-radius: 10px;
+}
+input {
+    width: 80%;
+    padding: 10px;
+    margin: 5px 0;
+}
+input:hover{
+    background-color: cadetblue;
+    color: black;
+    
+}
+button {
+    padding: 10px 20px;
+    margin-top: 10px;
+}
+button:active{
+    background-color: chartreuse;
+}
+
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div id="score">
+        <h1>MarksSheet</h1>
+    <input type="text"   placeholder="Enter your Full Name" id="Name"><br>
+    <input type="number" placeholder=" Enter your maths score "id="Maths"><br>
+    <input type="number" placeholder="Enter your social score" id="Social"><br>
+    <input type="number" placeholder="Enter your science score" id="Science"><br>
+    <input type="number" placeholder="Enter your english score" id="English"><br>
+    <input type="number" placeholder="Enter your telugu score" id="Telugu"><br>
+    <button onclick="Gradecalculator()">Clickon</button>
+    <div id="result">
+
+    </div>
+    </div>
+    <script>
+    function Gradecalculator(){
+       let name=document.querySelector("#Name").value;       
+       let Maths = parseInt(document.querySelector("#Maths").value);
+       let Social = parseInt(document.querySelector("#Social").value);
+       let Science = parseInt(document.querySelector("#Science").value);
+       let English = parseInt(document.querySelector("#English").value);
+       let Telugu = parseInt(document.querySelector("#Telugu").value);
+
+let grade = "-";
+
+// Average calculation
+let avg = (Maths + Social + Science + English + Telugu) / 5;
+
+// Grade calculation using AND conditions
+if (avg > 90) {
+    grade = "A+";
+    alert('Outstanding')
+} else if (avg >= 80 && avg < 90) {
+    grade = "A";
+    alert('Excellent')
+} else if (avg >= 70 && avg < 80) {
+    grade = "B";
+    alert('Good')
+} else if (avg >= 60 && avg < 70) {
+    grade = "C";
+    alert('Average')
+} else if (avg >= 50 && avg < 60) {
+    grade = "D";
+    alert('Below average')
+} else if (avg < 50) {
+    grade = "Fail";
+    alert('poor')
+}
+
+let total = Maths + Social + Science + English + Telugu;
+ document.querySelector("#result").innerText =
+  `Your name is ${name},total is ${total}, average is ${avg.toFixed(2)}, and grade is ${grade}`;
+
+        }
+    </script>
+</body>
+</html>
